@@ -1,4 +1,4 @@
-How do we adapt the [radix sort algorithm](https://www.geeksforgeeks.org/radix-sort/)to the push_swap project?
+How do we adapt the [radix sort algorithm](https://www.geeksforgeeks.org/radix-sort/) to the push_swap project?
 ## Step 1: Normalize the input
 We need to replace each number by its order (indice) in a sorted list. 
 Example:
