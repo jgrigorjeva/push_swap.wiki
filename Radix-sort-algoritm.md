@@ -7,15 +7,15 @@ Example:
     Sorted order = [2, 5, 8, 12]
     Indices = [3, 1, 2, 0]
     A becomes [3,1,2,0]
-Why normalize? The sorting will be done based on bits, so it is easier to start from 0 rather than to handle some negative numbers that may appear in the input. After all, we do not need to return the original ordered list, just the sequence of operations to order it.
+Why normalize? The sorting will be done based on bits, so it is easier to start from 0 rather than to handle some negative numbers that may appear in the input. There are some more advantages, you will see at the end ;). After all, we do not need to return the original ordered list, just the sequence of operations to order it.
 
 ## Step 2: Iterate Over Each Bit
 Iterate over each bit: we start from the least significant bit (LSB) and move left by one bit, process that, and repeat until we reach the most significant bit of the largest number (indice). Therefore, we need to calculate the number of bits we are going to iterate over. E.g. if the largest indice is 99 (we have 100 numbers), 99 in binary is 1100011 (7 digits), so there will be 7 iterations.
 
-## Step 3: In each iteration: Sort Numbers by Bits
+## Step 2.5: In each iteration: Sort Numbers by Bits
 We are going to push the numbers with smaller bit over to B. So for each bit (starting from LSB) we are looking at the bit value (0 or 1), if it is 0, the numer is pushed to B. If the bit value is 1, the number is kept in A, and A rotated or reverse rotated to get to the next number to be pushed to B. Then all the numbers from B are pushed back to A. Then move to the next bit to sort.
 
-**Why does this work**
+### Why does the Radix Sort Algorithm work
 
 Let's see an example first. Consider sorting the numbers [6,3,5,2] by their binary representation:
 
@@ -40,4 +40,18 @@ Now you can see that when moving from the least significant digit to the most si
 2. Within these groups, the earlier sorting by lower-order bits is preserved.
 **This is because the only operations used in this algorighm are the rotate (or reverse rotate) and push. By using swap, the relative order achieved by previous sorting would be lost!**
 
-You can see from the previous example that this algorithm does not provide the optimal result for small inputs. We can clearly skip the push step in the second and third iteration. However, it will shine when used on larger data sets.
+Ups, have you noticed? I forgot to normalize the data. This has actually added some unnecessary operations to the result. Let's see what happens when normalized data are fed to the Radix sort algorithm.
+
+### The normalized version
+
+Let's replace our the original values by their indices (and their binary representations):
+
+`6 -> 3 = 11`
+
+`3 -> 1 = 01`
+
+`5 -> 2 = 10`
+
+`2 -> 0 = 00`
+
+See? We have already reduced the bits to iterate over. Now in the first iteration 00 and 10 will be pushed to B and back, so A will become `[00, 10, 11, 01]`. In the second iteration, 00 and 01 will be pushed to B and back, so A becomes `[00, 01, 10, 11]`. Congratulations, the list is sorted!
