@@ -39,3 +39,5 @@ In the last iteration, we push based on the most significant bit, so 011 and 010
 Now you can see that when moving from the least significant digit to the most significant digit: 1. All elements with the same current bit value (0 or 1) are grouped together during that iteration.
 2. Within these groups, the earlier sorting by lower-order bits is preserved.
 **This is because the only operations used in this algorighm are the rotate (or reverse rotate) and push. By using swap, the relative order achieved by previous sorting would be lost!**
+
+You can see from the previous example that this algorithm does not provide the optimal result for small inputs. We can clearly skip the push step in the second and third iteration. However, it will shine when used on larger data sets.
