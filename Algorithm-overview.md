@@ -19,13 +19,15 @@ There are quite a few algorithms to consider:
     Chunk 2: [21, 40]
     Chunk 3: [41, 60]
     etc.
-Then you push elements from the unsorted stack A to stack B, but only those belonging to chunk 1. Use rotate (ra) or reverse rotate (rra) to move the closest element from the chunk 1 to the top of A for pushing to B. When pushing to B, sort B by moving (rb, sb) smaller elements to the bottom. Repeat for all chunks, push sorted B back to A. By dividing A into chunks, you decrease the number of operations needed to sort B compared to the Greedy Algorithm.
+Then you push elements from the unsorted stack A to stack B, but only those belonging to chunk 1. Use allowed operations (sa, ra, rra) to move the closest* element from the chunk 1 to the top of A, then push it to B. When pushing to B, sort B by moving smaller elements to the bottom. Repeat for all chunks, push sorted B back to A. By dividing A into chunks, you decrease the number of operations needed to sort B compared to the Greedy Algorithm.
+
+_`*` Closest would mean: needing the least amount of operations to be moved to the top of A_
 
 **4. Insertion Sort Simulation** Push elements from A to B while keeping B sorted. Push elements back to A in sorted order.
 
 `-` Can be inefficient for large inputs so I didn't go into much detail
 
-**5. Radix Sort** Order numbers based on their digits starting from the least significant digit. In this case, we use the binary representation of the element, so first, the numbers are grouped together based on their least significant bit, then next bit up to the most significant bit. I choose this algorithm, so I would like to go into more detail later.
+**5. Radix Sort** Order numbers based on their digits starting from the least significant digit. In this case, we use the binary representation of the element, so first, the numbers are grouped together based on their least significant bit, then next bit up to the most significant bit. I chose this algorithm, so I would like to go into more detail later.
 
 `+` easy to implement and efficient for large inputs
 
