@@ -27,9 +27,16 @@ _`*` Closest would mean: needing the least amount of operations to be moved to t
 
 `-` Can be inefficient for large inputs so I didn't go into much detail
 
-**5. Radix Sort** Order numbers based on their digits starting from the least significant digit. In this case, we use the binary representation of the element, so first, the numbers are grouped together based on their least significant bit, then next bit up to the most significant bit. I chose this algorithm, so I would like to go into more detail later.
+**5. Turk algorithm** The algorithm of my choice. More details will be provided on the following page.
+
+`+` Consistently gives good results that meet the benchmark
+
+`-` Requires more background calculations than radix sort and is not so easy to implement
+
+**5. Radix Sort** Order numbers based on their digits starting from the least significant digit. In this case, we use the binary representation of the element, so first, the numbers are grouped together based on their least significant bit, then next bit up to the most significant bit. Originally, I chose this algorithm, so I will go into more details on the next page.
 
 `+` easy to implement and efficient for large inputs
+`-` not good enough to get 100 % in eval, even after some optimizations
 
 **6. Optimal Sorting Algorithms** This approach combines different algorithms that are applied based on the input. E.g. for small inputs (n <= 5) use brute force predefined solutions, for medium inputs n <= 100) use Divide and conquer, for large inputs n <= 500) use radix sort.
 
