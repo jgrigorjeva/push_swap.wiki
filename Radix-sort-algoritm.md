@@ -59,3 +59,5 @@ See? We have already reduced the bits to iterate over. Now in the first iteratio
 ## Possible optimizations
 ### 1. Start the next iteration before pushing to A
 Instead of pushing everything from stack A to stack B at the end of the first iteration, start new iteration here (with numbers in stack B). Push to A selectively only the numbers that contain 1 in the second least significant bit. After processing the whole stack B this way, continue the current iteration in the stack A and push to B numbers containing 0 in the current bit. This will save you some unnecessary pushing between stacks. Continue this way with every remaining iteration.
+### 2. Two or more bit sorting
+Instead of selecting the numbers to push based on one bit value (0 or 1), divide the numbers according to their two bit values: 00, 01, 10 and 11. The largest value (11) should remain in the stack A, whereas all numbers containing 00 should be pushed to B first, then 01 second and 10 last. This, in theory, should reduce the number of unnecessary operations, but the results I got with this modification were even worse than the original.
