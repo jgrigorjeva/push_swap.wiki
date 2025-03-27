@@ -1,5 +1,5 @@
 ## The algorithms
-There are quite a few algorithms to consider:
+There are quite a few algorithms to consider for the _push_swap_ project:
 
 **1. Brute force:** Generate all possible combinations of operations and test which one sorts the stack.
 
